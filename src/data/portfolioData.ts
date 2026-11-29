@@ -418,6 +418,67 @@ export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
             'GitHub Actions'
           ]
         },
+        {
+          id: 'jarvis',
+          name: 'Dev J.A.R.V.I.S. — Orquestador de Agentes con Function Calling',
+          url: 'https://github.com/yochanperez/dev-jarvis-agent',
+          domain: 'github.com/yochanperez/dev-jarvis-agent',
+          screenshot: '',
+          category: 'Google Gemini API · FastAPI · AI Agents',
+          shortDesc:
+            'Orquestador autónomo inspirado en arquitecturas tipo HuggingGPT/JARVIS construido con Python (FastAPI), Google GenAI SDK (Function Calling) y React + TypeScript para ejecutar diagnósticos técnicos con trazabilidad paso a paso.',
+          highlights: [
+            'Bucle de Function Calling con Google Gemini para seleccionar y encadenar herramientas de red, HTTP/SSL y GitHub API.',
+            'Trazabilidad transparente en React + TypeScript mostrando argumentos invocados y respuestas JSON de cada herramienta.',
+            'Modo fallback local sin dependencias externas y suite de pruebas automatizadas con Pytest + GitHub Actions.'
+          ],
+          nodes: [
+            {
+              id: 'jv-ui',
+              label: 'Consola HUD React',
+              tech: 'React 19 + TypeScript + Vite',
+              role: 'Interfaz & Trazabilidad',
+              description:
+                'Consola interactiva con prompts rápidos, síntesis de respuesta del modelo y tarjetas de inspección de llamadas a herramientas.',
+              flow: 'Prompt Usuario → POST /api/chat → Respuesta + Panel de Trazas'
+            },
+            {
+              id: 'jv-brain',
+              label: 'Orquestador Gemini',
+              tech: 'Python + Google GenAI SDK',
+              role: 'Planificación & Function Calling',
+              description:
+                'Gestiona el ciclo multi-turno entre el LLM y el registro de funciones hasta completar el diagnóstico técnico.',
+              flow: 'Gemini Model → FunctionCall → FunctionResponse → Síntesis Final'
+            },
+            {
+              id: 'jv-tools',
+              label: 'Toolbox Técnico',
+              tech: 'httpx + socket + ssl + GitHub API',
+              role: 'Ejecución de Herramientas',
+              description:
+                'Herramientas tipadas para auditar certificados SSL, consultar repositorios de GitHub, probar puertos TCP e inspeccionar el host.',
+              flow: 'Tool Registry → Ejecución Determinista → Payload JSON'
+            },
+            {
+              id: 'jv-qa',
+              label: 'Contratos & CI',
+              tech: 'Pydantic + Pytest + GitHub Actions',
+              role: 'Calidad & Validación',
+              description:
+                'Validación estricta de esquemas de entrada/salida y pruebas de integración del orquestador en cada push.',
+              flow: 'Git Push → GitHub Actions → Pytest + TypeScript Build'
+            }
+          ],
+          tags: [
+            'Python',
+            'FastAPI',
+            'TypeScript',
+            'React',
+            'Pruebas Unitarias y Funcionales',
+            'GitHub Actions'
+          ]
+        },
       ]
     },
     experience: {
@@ -1017,6 +1078,67 @@ export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
             'GitHub Actions'
           ]
         },
+        {
+          id: 'jarvis',
+          name: 'Dev J.A.R.V.I.S. — AI Agent Orchestrator with Function Calling',
+          url: 'https://github.com/yochanperez/dev-jarvis-agent',
+          domain: 'github.com/yochanperez/dev-jarvis-agent',
+          screenshot: '',
+          category: 'Google Gemini API · FastAPI · AI Agents',
+          shortDesc:
+            'Autonomous task orchestrator inspired by HuggingGPT/JARVIS architectures built with Python (FastAPI), Google GenAI SDK (Function Calling), and React + TypeScript to run technical diagnostics with full execution traces.',
+          highlights: [
+            'Multi-turn Function Calling loop with Google Gemini to select and chain HTTP/SSL, TCP port, and GitHub API tools.',
+            'Transparent execution trace panel in React + TypeScript displaying invoked arguments and raw JSON tool outputs.',
+            'Offline local fallback mode and automated integration test suite powered by Pytest and GitHub Actions.'
+          ],
+          nodes: [
+            {
+              id: 'jv-ui',
+              label: 'React HUD Console',
+              tech: 'React 19 + TypeScript + Vite',
+              role: 'UI & Trace Observability',
+              description:
+                'Interactive console with quick-action prompts, model synthesis, and step-by-step tool invocation cards.',
+              flow: 'User Prompt → POST /api/chat → Reply + Trace Panel'
+            },
+            {
+              id: 'jv-brain',
+              label: 'Gemini Orchestrator',
+              tech: 'Python + Google GenAI SDK',
+              role: 'Planning & Function Calling',
+              description:
+                'Manages the multi-turn reasoning loop between the LLM and the Python tool registry until diagnostics complete.',
+              flow: 'Gemini Model → FunctionCall → FunctionResponse → Final Synthesis'
+            },
+            {
+              id: 'jv-tools',
+              label: 'Technical Toolbox',
+              tech: 'httpx + socket + ssl + GitHub API',
+              role: 'Tool Execution',
+              description:
+                'Typed tools for SSL/HTTP health auditing, GitHub repository inspection, TCP port probing, and host diagnostics.',
+              flow: 'Tool Registry → Deterministic Execution → JSON Payload'
+            },
+            {
+              id: 'jv-qa',
+              label: 'Contracts & CI',
+              tech: 'Pydantic + Pytest + GitHub Actions',
+              role: 'Quality & Validation',
+              description:
+                'Strict Pydantic schema contracts and automated orchestrator integration tests running on every push.',
+              flow: 'Git Push → GitHub Actions → Pytest + TypeScript Build'
+            }
+          ],
+          tags: [
+            'Python',
+            'FastAPI',
+            'TypeScript',
+            'React',
+            'Unit & Functional Testing',
+            'GitHub Actions'
+          ]
+        },
       ]
     },
     experience: {
@@ -1217,8 +1339,8 @@ export const TECH_USAGE_MAP: Record<string, string[]> = {
   HTML5: ['PixelStore', 'Yözen Spa', 'Dev Arcade (Canvas)'],
   CSS3: ['PixelStore', 'Yözen Spa', 'Dev Arcade'],
   Vite: ['Dev Arcade (dev-arcade-eight.vercel.app)', 'Frontend Tooling'],
-  Python: ['Uptime Sentinel', 'API Contract Auditor', 'Port Security Auditor', 'OpenLAB QA'],
-  FastAPI: ['Uptime Sentinel (FastAPI)'],
+  Python: ['Dev J.A.R.V.I.S. Agent', 'Uptime Sentinel', 'API Contract Auditor', 'Port Security Auditor'],
+  FastAPI: ['Dev J.A.R.V.I.S. Agent', 'Uptime Sentinel'],
   Django: ['Backend APIs (CV Stack)'],
   Cypress: ['OpenLAB — Proyecto EPMSA (QA Automation)'],
   'Pruebas Unitarias y Funcionales': ['OpenLAB — Proyecto EPMSA (Odoo Unit & Cypress E2E)'],

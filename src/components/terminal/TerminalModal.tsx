@@ -138,6 +138,10 @@ export function TerminalModal({
       const url = 'https://github.com/yochanperez/port-security-auditor';
       openExternalUrl(url);
       outputLines = [lang === 'es' ? `Abriendo Port Security Auditor (${url})...` : `Opening Port Security Auditor (${url})...`];
+    } else if (lower === 'jarvis') {
+      const url = 'https://github.com/yochanperez/dev-jarvis-agent';
+      openExternalUrl(url);
+      outputLines = [lang === 'es' ? `Abriendo Dev J.A.R.V.I.S. Agent (${url})...` : `Opening Dev J.A.R.V.I.S. Agent (${url})...`];
     } else if (lower === 'sentinel') {
       const url = 'https://github.com/yochanperez/uptime-sentinel';
       openExternalUrl(url);
@@ -230,7 +234,7 @@ export function TerminalModal({
         </div>
 
         <div className="px-4 py-2 border-t border-zinc-800/80 bg-zinc-900/60 flex flex-wrap gap-1.5">
-          {['help', 'projects', 'qa', 'stack', 'cv', 'pixelstore', 'yozenspa', 'devarcade', 'sentinel', 'contracts', 'ports', 'github', 'linkedin', 'theme'].map(
+          {['help', 'projects', 'qa', 'stack', 'cv', 'pixelstore', 'yozenspa', 'devarcade', 'sentinel', 'jarvis', 'contracts', 'ports', 'github', 'linkedin', 'theme'].map(
             (quick) => (
               <button
                 key={quick}

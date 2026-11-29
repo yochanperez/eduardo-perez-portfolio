@@ -24,7 +24,8 @@ export default function App() {
     devarcade: 'da-hub',
     sentinel: 'us-api',
     contractauditor: 'ca-core',
-    portauditor: 'pa-scanner'
+    portauditor: 'pa-scanner',
+    jarvis: 'jv-brain'
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
