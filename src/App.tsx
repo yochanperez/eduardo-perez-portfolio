@@ -22,7 +22,9 @@ export default function App() {
     pixelstore: 'ps-backend',
     yozenspa: 'yz-infra',
     devarcade: 'da-hub',
-    sentinel: 'us-api'
+    sentinel: 'us-api',
+    contractauditor: 'ca-core',
+    portauditor: 'pa-scanner'
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

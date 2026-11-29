@@ -299,6 +299,125 @@ export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
             'Linux (Ubuntu/Mint)'
           ]
         },
+        {
+          id: 'contractauditor',
+          name: 'API Contract Auditor — CLI de QA para Esquemas OpenAPI',
+          url: 'https://github.com/yochanperez/api-contract-auditor',
+          domain: 'github.com/yochanperez/api-contract-auditor',
+          screenshot: '',
+          category: 'Python · QA Automation · OpenAPI & CI',
+          shortDesc:
+            'Herramienta de línea de comandos en Python para QA Automation que descubre endpoints desde especificaciones OpenAPI (/openapi.json), valida contratos HTTP, mide latencia y audita cabeceras de seguridad.',
+          highlights: [
+            'Descubrimiento automático de rutas deterministas a partir de esquemas OpenAPI y exportación de reportes en JSON.',
+            'Auditoría de cabeceras defensivas HTTP (Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options).',
+            'Pruebas unitarias y de integración aisladas sin red con Pytest + httpx.MockTransport y bloqueo de fallos en GitHub Actions.'
+          ],
+          nodes: [
+            {
+              id: 'ca-parser',
+              label: 'Parser OpenAPI',
+              tech: 'Python + JSON Schema',
+              role: 'Descubrimiento de Contratos',
+              description:
+                'Analiza el documento /openapi.json expuesto por FastAPI o NestJS y filtra rutas GET deterministas listas para verificación.',
+              flow: 'GET /openapi.json → Filtro de Rutas → Cola de Auditoría'
+            },
+            {
+              id: 'ca-core',
+              label: 'Motor HTTP & Seguridad',
+              tech: 'httpx + Security Headers',
+              role: 'Validación de Contratos',
+              description:
+                'Ejecuta peticiones HTTP midiendo latencia en milisegundos, códigos de estado y presencia de cabeceras de endurecimiento.',
+              flow: 'Cliente httpx → Endpoints API → Validación HTTP & Cabeceras'
+            },
+            {
+              id: 'ca-cli',
+              label: 'CLI & Reportes CI/CD',
+              tech: 'argparse + Exit Codes + JSON',
+              role: 'Integración en Pipelines',
+              description:
+                'Exporta reportes estructurados (--json-out) y devuelve código de salida 1 ante fallos para detener despliegues en CI/CD.',
+              flow: 'AuditReport → Consola / JSON → Exit Code (0 / 1)'
+            },
+            {
+              id: 'ca-qa',
+              label: 'Suite Pytest Mocked',
+              tech: 'Pytest + httpx.MockTransport + GitHub Actions',
+              role: 'Calidad Automatizada',
+              description:
+                'Batería de pruebas deterministas sin dependencia de red externa ejecutada automáticamente en cada push.',
+              flow: 'Git Push → GitHub Actions → Pytest (MockTransport)'
+            }
+          ],
+          tags: [
+            'Python',
+            'APIs RESTful',
+            'Pruebas Unitarias y Funcionales',
+            'GitHub Actions',
+            'Linux (Ubuntu/Mint)'
+          ]
+        },
+        {
+          id: 'portauditor',
+          name: 'Port Security Auditor — Escáner Concurrente & Fingerprinting',
+          url: 'https://github.com/yochanperez/port-security-auditor',
+          domain: 'github.com/yochanperez/port-security-auditor',
+          screenshot: '',
+          category: 'Python · Ciberseguridad · Hardening Linux',
+          shortDesc:
+            'Herramienta CLI en Python puro (socket + ThreadPoolExecutor) para auditoría defensiva de superficie de ataque en servidores Linux, captura de banners y clasificación de riesgos.',
+          highlights: [
+            'Escaneo TCP concurrente de alta velocidad mediante ThreadPoolExecutor sin dependencias externas de terceros.',
+            'Banner grabbing sobre SSH, HTTP y bases de datos para detectar versiones obsoletas o servicios expuestos por error.',
+            'Clasificación de hallazgos por severidad (INFO a CRITICAL) con recomendaciones de hardening y pruebas con sockets reales en Pytest.'
+          ],
+          nodes: [
+            {
+              id: 'pa-scanner',
+              label: 'Motor Concurrente TCP',
+              tech: 'Python socket + ThreadPoolExecutor',
+              role: 'Exploración de Puertos',
+              description:
+                'Evalúa puertos críticos o rangos personalizados en paralelo mediante hilos con control estricto de timeouts.',
+              flow: 'Target Host → Pool de Hilos TCP → Detección de Puertos Abiertos'
+            },
+            {
+              id: 'pa-banner',
+              label: 'Banner Grabbing',
+              tech: 'TCP Payloads + Fingerprinting',
+              role: 'Identificación de Servicios',
+              description:
+                'Inspecciona respuestas iniciales de servicios (OpenSSH, servidores web, motores SQL/NoSQL) para identificar versiones.',
+              flow: 'Socket Abierto → Lectura de Banner → Análisis de Versión'
+            },
+            {
+              id: 'pa-risk',
+              label: 'Motor de Riesgo & Hardening',
+              tech: 'Severity Rules + JSON Report',
+              role: 'Remediación Defensiva',
+              description:
+                'Asigna nivel de riesgo (CRITICAL, HIGH, MEDIUM, LOW) y sugiere medidas de firewall, binding local o cifrado TLS.',
+              flow: 'Hallazgo → Clasificación de Severidad → Guía de Hardening'
+            },
+            {
+              id: 'pa-qa',
+              label: 'Pruebas con Sockets Reales',
+              tech: 'Pytest + Loopback Sockets + GitHub Actions',
+              role: 'Verificación CI',
+              description:
+                'Levanta servidores TCP efímeros en 127.0.0.1 durante Pytest para validar la detección exacta de puertos abiertos.',
+              flow: 'Pytest → Socket Efímero Local → Validación de Escaneo'
+            }
+          ],
+          tags: [
+            'Python',
+            'Linux (Ubuntu/Mint)',
+            'Pruebas Unitarias y Funcionales',
+            'GitHub Actions'
+          ]
+        },
       ]
     },
     experience: {
@@ -779,6 +898,125 @@ export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
             'Linux (Ubuntu/Mint)'
           ]
         },
+        {
+          id: 'contractauditor',
+          name: 'API Contract Auditor — OpenAPI QA Automation CLI',
+          url: 'https://github.com/yochanperez/api-contract-auditor',
+          domain: 'github.com/yochanperez/api-contract-auditor',
+          screenshot: '',
+          category: 'Python · QA Automation · OpenAPI & CI',
+          shortDesc:
+            'Python command-line tool for QA Automation that discovers endpoints from OpenAPI specifications (/openapi.json), validates HTTP contracts, measures latency, and audits security headers.',
+          highlights: [
+            'Automatic discovery of deterministic GET routes from OpenAPI schemas with structured JSON report export.',
+            'Defensive HTTP header auditing (Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options).',
+            'Network-isolated unit and integration tests using Pytest + httpx.MockTransport with CI/CD failure exit codes.'
+          ],
+          nodes: [
+            {
+              id: 'ca-parser',
+              label: 'OpenAPI Parser',
+              tech: 'Python + JSON Schema',
+              role: 'Contract Discovery',
+              description:
+                'Parses the /openapi.json specification exposed by FastAPI or NestJS and filters deterministic GET paths.',
+              flow: 'GET /openapi.json → Route Filter → Audit Queue'
+            },
+            {
+              id: 'ca-core',
+              label: 'HTTP & Security Engine',
+              tech: 'httpx + Security Headers',
+              role: 'Contract Validation',
+              description:
+                'Executes HTTP requests measuring millisecond latency, status codes, and defensive response headers.',
+              flow: 'httpx Client → API Endpoints → HTTP & Header Validation'
+            },
+            {
+              id: 'ca-cli',
+              label: 'CLI & CI/CD Reports',
+              tech: 'argparse + Exit Codes + JSON',
+              role: 'Pipeline Integration',
+              description:
+                'Exports structured reports (--json-out) and returns exit code 1 on contract regressions to gate deployments.',
+              flow: 'AuditReport → Console / JSON → Exit Code (0 / 1)'
+            },
+            {
+              id: 'ca-qa',
+              label: 'Mocked Pytest Suite',
+              tech: 'Pytest + httpx.MockTransport + GitHub Actions',
+              role: 'Automated Quality',
+              description:
+                'Deterministic test suite without external network dependencies running automatically on every push.',
+              flow: 'Git Push → GitHub Actions → Pytest (MockTransport)'
+            }
+          ],
+          tags: [
+            'Python',
+            'RESTful APIs',
+            'Unit & Functional Testing',
+            'GitHub Actions',
+            'Linux (Ubuntu/Mint)'
+          ]
+        },
+        {
+          id: 'portauditor',
+          name: 'Port Security Auditor — Concurrent Scanner & Fingerprinting',
+          url: 'https://github.com/yochanperez/port-security-auditor',
+          domain: 'github.com/yochanperez/port-security-auditor',
+          screenshot: '',
+          category: 'Python · Cybersecurity · Linux Hardening',
+          shortDesc:
+            'Zero-dependency Python CLI tool (socket + ThreadPoolExecutor) for defensive attack-surface auditing on Linux servers, service banner grabbing, and risk classification.',
+          highlights: [
+            'High-speed concurrent TCP port scanning powered by Python standard library ThreadPoolExecutor.',
+            'Service banner grabbing across SSH, HTTP, and database ports to identify outdated or unintentionally exposed services.',
+            'Severity-based risk classification (INFO to CRITICAL) with hardening advice and real loopback socket tests in Pytest.'
+          ],
+          nodes: [
+            {
+              id: 'pa-scanner',
+              label: 'Concurrent TCP Engine',
+              tech: 'Python socket + ThreadPoolExecutor',
+              role: 'Port Probing',
+              description:
+                'Scans critical ports or custom ranges in parallel using worker threads with strict socket timeouts.',
+              flow: 'Target Host → TCP Thread Pool → Open Port Detection'
+            },
+            {
+              id: 'pa-banner',
+              label: 'Banner Grabbing',
+              tech: 'TCP Payloads + Fingerprinting',
+              role: 'Service Identification',
+              description:
+                'Inspects initial service responses (OpenSSH, web servers, SQL/NoSQL engines) to detect exposed versions.',
+              flow: 'Open Socket → Banner Read → Version Analysis'
+            },
+            {
+              id: 'pa-risk',
+              label: 'Risk & Hardening Engine',
+              tech: 'Severity Rules + JSON Report',
+              role: 'Defensive Remediation',
+              description:
+                'Assigns severity levels (CRITICAL, HIGH, MEDIUM, LOW) with actionable firewall, local binding, and TLS recommendations.',
+              flow: 'Finding → Severity Classification → Hardening Guidance'
+            },
+            {
+              id: 'pa-qa',
+              label: 'Real Socket Testing',
+              tech: 'Pytest + Loopback Sockets + GitHub Actions',
+              role: 'CI Verification',
+              description:
+                'Spins up ephemeral TCP listeners on 127.0.0.1 during Pytest runs to verify accurate open-port detection.',
+              flow: 'Pytest → Local Ephemeral Socket → Scan Verification'
+            }
+          ],
+          tags: [
+            'Python',
+            'Linux (Ubuntu/Mint)',
+            'Unit & Functional Testing',
+            'GitHub Actions'
+          ]
+        },
       ]
     },
     experience: {
@@ -979,7 +1217,7 @@ export const TECH_USAGE_MAP: Record<string, string[]> = {
   HTML5: ['PixelStore', 'Yözen Spa', 'Dev Arcade (Canvas)'],
   CSS3: ['PixelStore', 'Yözen Spa', 'Dev Arcade'],
   Vite: ['Dev Arcade (dev-arcade-eight.vercel.app)', 'Frontend Tooling'],
-  Python: ['Uptime Sentinel (FastAPI)', 'OpenLAB QA'],
+  Python: ['Uptime Sentinel', 'API Contract Auditor', 'Port Security Auditor', 'OpenLAB QA'],
   FastAPI: ['Uptime Sentinel (FastAPI)'],
   Django: ['Backend APIs (CV Stack)'],
   Cypress: ['OpenLAB — Proyecto EPMSA (QA Automation)'],
@@ -989,7 +1227,7 @@ export const TECH_USAGE_MAP: Record<string, string[]> = {
   Nginx: ['PixelStore VPS', 'Yözen Spa Ubuntu VPS'],
   PM2: ['PixelStore Linux VPS'],
   Docker: ['DevOps & Containers (CV Stack)'],
-  'GitHub Actions': ['PixelStore CI/CD', 'Uptime Sentinel CI (Pytest)'],
+  'GitHub Actions': ['PixelStore CI/CD', 'Uptime Sentinel CI', 'API Contract Auditor CI', 'Port Security Auditor CI'],
   'Git / GitLab': ['PixelStore', 'OpenLAB QA & Desarrollo']
 };
 
