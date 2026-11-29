@@ -1,0 +1,741 @@
+import type { PortfolioLocale } from '../types/portfolio';
+
+export const CV_FILE_PATH = '/CV_Eduardo_Perez_2026.pdf';
+export const AVATAR_FILE_PATH = '/avatar.jpg';
+
+export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
+  es: {
+    nav: {
+      about: 'Perfil',
+      projects: 'Arquitectura & Proyectos',
+      experience: 'QA & Experiencia',
+      skills: 'Matriz Stack',
+      credentials: 'Ponencias & Cert.',
+      education: 'Educación',
+      contact: 'Contacto'
+    },
+    hero: {
+      badge: 'Disponible para oportunidades Full-Stack & QA',
+      name: 'Eduardo Yoshihiko Pérez Iwanaga',
+      role: 'Desarrollador de Software Full-Stack | Backend & Aseguramiento de Calidad (QA)',
+      location: 'Quito, Ecuador',
+      summary:
+        'Estudiante de Desarrollo de Software en la Universidad UTE, enfocado en el desarrollo Full-Stack y el Aseguramiento de Calidad (QA). Especializado en la construcción de arquitecturas backend escalables con NestJS y Python (FastAPI/Django), desarrollo frontend moderno con React y TypeScript, gestión de bases de datos relacionales y documentales (PostgreSQL y MongoDB), automatización de pruebas y despliegue continuo en servidores Linux.',
+      ctaProjects: 'Explorar Arquitectura',
+      ctaCv: 'Descargar CV (PDF)',
+      ctaTerminal: 'Abrir Terminal (Ctrl+K)',
+      ctaCopy: 'Copiar Correo',
+      ctaCopied: 'Correo Copiado'
+    },
+    projects: {
+      title: 'Explorador Interactivo de Proyectos en Producción',
+      subtitle:
+        'Haz clic en cada nodo de la arquitectura para inspeccionar el flujo de datos, decisiones técnicas y despliegue en servidores Linux.',
+      viewLive: 'Visitar Sitio en Vivo',
+      clickNodeHint: 'Selecciona un nodo del diagrama para ver los detalles técnicos de esa capa:',
+      items: [
+        {
+          id: 'pixelstore',
+          name: 'PixelStore — Plataforma E-Commerce Full-Stack',
+          url: 'https://pixeltech.uaeftt-ute.site',
+          domain: 'pixeltech.uaeftt-ute.site',
+          screenshot: '/pixelstore.jpg',
+          category: 'Full-Stack · Persistencia Políglota · IA',
+          shortDesc:
+            'Arquitectura modular de comercio electrónico con persistencia políglota (PostgreSQL + MongoDB), autenticación OAuth 2.0, pagos con PayPal y comparador inteligente impulsado por Google Gemini.',
+          highlights: [
+            'Desarrollo de arquitectura modular con persistencia políglota utilizando TypeScript, NestJS, React, PostgreSQL y MongoDB.',
+            'Integración de autenticación OAuth 2.0, pasarela de pagos PayPal y comparador inteligente impulsado por Google Gemini.',
+            'Implementación de pipelines CI/CD con GitHub Actions y despliegue automatizado en servidor Linux VPS con PM2 y Nginx.'
+          ],
+          nodes: [
+            {
+              id: 'ps-frontend',
+              label: 'Frontend SPA',
+              tech: 'React + TypeScript',
+              role: 'Capa de Presentación',
+              description:
+                'Interfaz de comercio electrónico modular tipada con TypeScript para exploración de catálogo, flujo de compra y visualización del comparador inteligente.',
+              flow: 'Cliente Web ↔ API RESTful (HTTPS / JSON)'
+            },
+            {
+              id: 'ps-backend',
+              label: 'API & Seguridad',
+              tech: 'NestJS + OAuth 2.0 + PayPal',
+              role: 'Núcleo de Negocio',
+              description:
+                'Arquitectura modular en NestJS que gestiona autenticación delegada con OAuth 2.0, reglas comerciales, logística integrada y procesamiento de pagos con PayPal.',
+              flow: 'React Client → NestJS Controllers/Services → Servicios Externos & BD'
+            },
+            {
+              id: 'ps-data',
+              label: 'Persistencia Políglota',
+              tech: 'PostgreSQL + MongoDB',
+              role: 'Almacenamiento Híbrido',
+              description:
+                'Combinación de PostgreSQL para integridad transaccional (usuarios, órdenes y pagos) con MongoDB para estructuras flexibles de catálogo y atributos variables.',
+              flow: 'NestJS Repositories ↔ PostgreSQL (Relacional) + MongoDB (Documental)'
+            },
+            {
+              id: 'ps-ai',
+              label: 'Comparador Inteligente',
+              tech: 'Google Gemini API',
+              role: 'Procesamiento Inteligente',
+              description:
+                'Módulo de comparación asistida por Google Gemini que analiza especificaciones técnicas de productos para facilitar decisiones de compra.',
+              flow: 'Selección de Productos → NestJS AI Service → Google Gemini → Respuesta Estructurada'
+            },
+            {
+              id: 'ps-devops',
+              label: 'CI/CD & Linux VPS',
+              tech: 'GitHub Actions + Nginx + PM2',
+              role: 'Despliegue Continuo',
+              description:
+                'Automatización de integración y entrega continua mediante GitHub Actions hacia servidor Linux VPS administrado con PM2 y proxy inverso Nginx.',
+              flow: 'Git Push → GitHub Actions Pipeline → Linux VPS (PM2 + Nginx)'
+            }
+          ],
+          tags: [
+            'TypeScript',
+            'NestJS',
+            'React',
+            'PostgreSQL',
+            'MongoDB',
+            'OAuth 2.0',
+            'PayPal',
+            'Google Gemini',
+            'GitHub Actions',
+            'PM2',
+            'Nginx',
+            'Linux (Ubuntu/Mint)'
+          ]
+        },
+        {
+          id: 'yozenspa',
+          name: 'Yözen Spa — Plataforma Web Comercial y Gestión Operativa',
+          url: 'https://yozens.shop',
+          domain: 'yozens.shop',
+          screenshot: '/yozenspa.jpg',
+          category: 'Web Corporativa · Cloud & Automatización',
+          shortDesc:
+            'Plataforma web corporativa en producción sobre Ubuntu VPS con Nginx, SSL y Cloudflare, optimizada con SEO local y atención automatizada mediante asistente virtual.',
+          highlights: [
+            'Desarrollo y despliegue en producción de plataforma web corporativa sobre Ubuntu VPS con Nginx, SSL y Cloudflare.',
+            'Implementación de estrategia SEO local y automatización de atención al cliente mediante asistente virtual.'
+          ],
+          nodes: [
+            {
+              id: 'yz-web',
+              label: 'Plataforma Comercial',
+              tech: 'HTML5 + CSS3 + Web Corporativa',
+              role: 'Presencia Digital & Operación',
+              description:
+                'Sitio comercial diseñado para conversión de servicios, presentación de catálogo operativo y captación de clientes locales.',
+              flow: 'Visitante → Cloudflare Edge → Plataforma Web Yözen Spa'
+            },
+            {
+              id: 'yz-assistant',
+              label: 'Asistente Virtual',
+              tech: 'Automatización de Atención',
+              role: 'Soporte Automatizado',
+              description:
+                'Flujo automatizado de atención al cliente para responder consultas frecuentes y agilizar la gestión operativa del negocio.',
+              flow: 'Consulta Cliente → Asistente Virtual → Respuesta / Gestión Operativa'
+            },
+            {
+              id: 'yz-seo',
+              label: 'SEO Local',
+              tech: 'Optimización Web & Posicionamiento',
+              role: 'Visibilidad Orgánica',
+              description:
+                'Estrategia técnica de SEO local orientada a búsquedas geolocalizadas y rendimiento de carga.',
+              flow: 'Motores de Búsqueda → Metadatos & Estructura Semántica → Tráfico Orgánico'
+            },
+            {
+              id: 'yz-infra',
+              label: 'Infraestructura Cloud',
+              tech: 'Ubuntu VPS + Nginx + SSL + Cloudflare',
+              role: 'Seguridad & Disponibilidad',
+              description:
+                'Servidor Ubuntu VPS endurecido con proxy inverso Nginx, certificados SSL y protección DNS/CDN mediante Cloudflare.',
+              flow: 'Internet → Cloudflare (DNS/SSL) → Nginx Reverse Proxy → Ubuntu VPS'
+            }
+          ],
+          tags: [
+            'Linux (Ubuntu/Mint)',
+            'Nginx',
+            'SSL',
+            'Cloudflare',
+            'SEO Local',
+            'Asistente Virtual',
+            'HTML5',
+            'CSS3'
+          ]
+        }
+      ]
+    },
+    experience: {
+      title: 'Experiencia Profesional & Simulador de Suite QA',
+      subtitle:
+        'Durante mi pasantía en OpenLAB (Sep. 2025 – Feb. 2026) aseguré la calidad de software mediante pruebas unitarias en Odoo y automatización E2E con Cypress.',
+      simulatorTitle: 'Simulador Interactivo de Ejecución QA (OpenLAB / EPMSA)',
+      simulatorSubtitle:
+        'Ejecuta una demostración interactiva de los flujos de validación unitaria y funcional E2E aplicados en mi rol de QA.',
+      runSuite: 'Ejecutar Suite de Pruebas',
+      runningSuite: 'Ejecutando pruebas...',
+      resetSuite: 'Reiniciar',
+      suiteReady: 'Listo para ejecutar 4 escenarios de verificación (Odoo Unit + Cypress E2E).',
+      suitePassed: 'Suite completada: 4/4 pruebas verificadas sin errores.',
+      testCases: [
+        {
+          id: 'UNIT-01',
+          runner: 'Odoo Unit Test',
+          name: 'Validación de reglas e integridad de lógica de negocio en módulo Odoo',
+          detail: 'Verificación aislada de métodos de modelo, restricciones de campos y cálculo de estados.'
+        },
+        {
+          id: 'UNIT-02',
+          runner: 'Odoo Unit Test',
+          name: 'Control de excepciones y consistencia de registros transaccionales',
+          detail: 'Comprobación de manejo de entradas inválidas y rollback limpio ante fallos de validación.'
+        },
+        {
+          id: 'E2E-01',
+          runner: 'Cypress E2E',
+          name: 'Flujo funcional completo de autenticación y navegación de usuario',
+          detail: 'Automatización en navegador real verificando renderizado, permisos de vista y tiempos de respuesta.'
+        },
+        {
+          id: 'E2E-02',
+          runner: 'Cypress E2E',
+          name: 'Detección temprana de regresiones en formularios críticos del sistema',
+          detail: 'Aserciones sobre DOM, peticiones XHR/Fetch y mensajes de confirmación de extremo a extremo.'
+        }
+      ],
+      items: [
+        {
+          role: 'Pasante de Aseguramiento de Calidad (QA) y Desarrollo',
+          company: 'OpenLAB',
+          projectContext: 'Proyecto EPMSA',
+          period: 'Sep. 2025 – Feb. 2026',
+          location: 'Quito, Ecuador',
+          bullets: [
+            'Diseño y ejecución de pruebas unitarias en entornos Odoo, garantizando la integridad de la lógica de negocio.',
+            'Automatización de pruebas funcionales utilizando Cypress, optimizando la detección temprana de errores.',
+            'Soporte técnico en desarrollo, depuración y mantenimiento de soluciones de software.'
+          ],
+          tags: [
+            'Cypress',
+            'Pruebas Unitarias y Funcionales',
+            'Odoo',
+            'Python',
+            'Git / GitLab'
+          ]
+        }
+      ]
+    },
+    skills: {
+      title: 'Matriz Interactiva de Habilidades Técnicas',
+      subtitle:
+        'Filtra por categoría o haz clic en cualquier tecnología para ver dónde la he aplicado (proyectos en producción o experiencia QA).',
+      clearSelection: 'Limpiar selección',
+      selectedTechPrefix: 'Aplicado en:',
+      generalStackLabel: 'Parte del stack técnico verificado en CV',
+      tabs: [
+        { id: 'all', label: 'Todo el Stack' },
+        { id: 'backend', label: 'Backend & APIs' },
+        { id: 'frontend', label: 'Frontend' },
+        { id: 'databases', label: 'Bases de Datos' },
+        { id: 'devops', label: 'QA, DevOps & Cloud' }
+      ],
+      categories: [
+        {
+          id: 'backend',
+          title: 'Backend & APIs',
+          description: 'Diseño de servicios modulares, autenticación segura e integración de APIs.',
+          items: ['TypeScript', 'NestJS', 'Python', 'FastAPI', 'Django', 'APIs RESTful', 'OAuth 2.0']
+        },
+        {
+          id: 'frontend',
+          title: 'Frontend',
+          description: 'Interfaces web modernas, reactivas y enfocadas en rendimiento.',
+          items: ['React', 'HTML5', 'CSS3', 'Vite']
+        },
+        {
+          id: 'databases',
+          title: 'Bases de Datos',
+          description: 'Modelado relacional y documental, consultas y optimización.',
+          items: ['PostgreSQL', 'MongoDB']
+        },
+        {
+          id: 'devops',
+          title: 'QA, DevOps & Cloud',
+          description: 'Automatización de pruebas, contenedores, servidores Linux y CI/CD.',
+          items: [
+            'Cypress',
+            'Pruebas Unitarias y Funcionales',
+            'Linux (Ubuntu/Mint)',
+            'Nginx',
+            'PM2',
+            'Docker',
+            'GitHub Actions',
+            'Git / GitLab'
+          ]
+        }
+      ]
+    },
+    credentials: {
+      title: 'Ponencias Científicas y Certificaciones',
+      subtitle: 'Divulgación académica y credenciales técnicas verificables con copia rápida de ID.',
+      copyId: 'Copiar ID',
+      copiedId: 'ID Copiado',
+      items: [
+        {
+          type: 'Ponencia Oral Internacional',
+          title: 'Ponente — III Simposio Internacional de Ciencia Abierta 2026',
+          detail:
+            'Ponencia oral: «PixelStore: Una arquitectura modular de comercio electrónico con procesamiento inteligente para la gestión comercial y logística integrada».',
+          credentialLabel: 'Credencial',
+          credentialValue: 'CERT-2026-0403',
+          date: 'Nov. 2026'
+        },
+        {
+          type: 'Certificación Verificada',
+          title: 'Introduction to Cybersecurity — Cisco Networking Academy',
+          detail:
+            'Certificación verificada en Credly. Ciberseguridad, vulnerabilidades de red, detección de amenazas y confidencialidad de datos.',
+          credentialLabel: 'Credly ID',
+          credentialValue: '5ccb9efd-e9a6-44f6-a29d-ac8512c6d67c',
+          date: 'Oct. 2025'
+        }
+      ]
+    },
+    education: {
+      title: 'Educación e Idiomas',
+      subtitle: 'Formación universitaria en Tecnología de software y competencias lingüísticas.',
+      academic: [
+        {
+          degree: 'Desarrollo de Software (Tecnología Superior en Desarrollo de Software)',
+          institution: 'Universidad UTE',
+          location: 'Quito, Ecuador',
+          period: '2024 – Presente'
+        },
+        {
+          degree: 'Bachiller en Ciencias',
+          institution: 'Unidad Educativa «Carlos Zambrano O.»',
+          location: 'Quito, Ecuador',
+          period: '2024'
+        }
+      ],
+      languages: [
+        {
+          language: 'Español',
+          level: 'Nativo',
+          detail: 'Lengua materna'
+        },
+        {
+          language: 'Inglés',
+          level: 'Nivel B1 (Intermedio)',
+          detail: 'Certificado por EF Education First'
+        }
+      ]
+    },
+    contact: {
+      title: 'Contacto Directo & Enlaces Verificados',
+      subtitle:
+        'Copia con un clic cualquiera de mis canales oficiales o accede directamente a mis repositorios y perfiles académicos.',
+      ctaTitle: '¿Construimos software confiable juntos?',
+      ctaSubtitle:
+        'Abierto a roles de Desarrollo Full-Stack, Backend y Aseguramiento de Calidad (QA) en equipos locales e internacionales.',
+      rights: 'Eduardo Yoshihiko Pérez Iwanaga · Quito, Ecuador'
+    },
+    terminal: {
+      title: 'eduardo@quito-vps:~ — Terminal Interactiva',
+      placeholder: 'Escribe un comando (ej. help, cv, pixelstore, yozenspa, github, linkedin)...',
+      hint: 'Comandos: help, about, projects, qa, stack, credentials, contact, cv, pixelstore, yozenspa, github, linkedin, lang es, lang en, theme, clear',
+      welcome:
+        'Bienvenido a la consola interactiva de Eduardo Pérez Iwanaga. Escribe "help" para ver los comandos disponibles o haz clic en un atajo abajo.'
+    }
+  },
+  en: {
+    nav: {
+      about: 'About',
+      projects: 'Architecture & Projects',
+      experience: 'QA & Experience',
+      skills: 'Tech Matrix',
+      credentials: 'Talks & Certs',
+      education: 'Education',
+      contact: 'Contact'
+    },
+    hero: {
+      badge: 'Open to Full-Stack & QA Engineering Roles',
+      name: 'Eduardo Yoshihiko Pérez Iwanaga',
+      role: 'Full-Stack Software Developer | Backend & Quality Assurance (QA)',
+      location: 'Quito, Ecuador',
+      summary:
+        'Software Development student at Universidad UTE focused on Full-Stack development and Quality Assurance (QA). Specialized in building scalable backend architectures with NestJS and Python (FastAPI/Django), modern frontend development with React and TypeScript, relational and document database management (PostgreSQL and MongoDB), test automation, and continuous deployment on Linux servers.',
+      ctaProjects: 'Explore Architecture',
+      ctaCv: 'Download CV (PDF)',
+      ctaTerminal: 'Open Terminal (Ctrl+K)',
+      ctaCopy: 'Copy Email',
+      ctaCopied: 'Email Copied'
+    },
+    projects: {
+      title: 'Interactive Production Projects Explorer',
+      subtitle:
+        'Click any architecture node to inspect data flow, engineering decisions, and Linux server deployment.',
+      viewLive: 'Visit Live Site',
+      clickNodeHint: 'Select a diagram node to inspect that architectural layer:',
+      items: [
+        {
+          id: 'pixelstore',
+          name: 'PixelStore — Full-Stack E-Commerce Platform',
+          url: 'https://pixeltech.uaeftt-ute.site',
+          domain: 'pixeltech.uaeftt-ute.site',
+          screenshot: '/pixelstore.jpg',
+          category: 'Full-Stack · Polyglot Persistence · AI',
+          shortDesc:
+            'Modular e-commerce architecture with polyglot persistence (PostgreSQL + MongoDB), OAuth 2.0 authentication, PayPal checkout, and an intelligent comparator powered by Google Gemini.',
+          highlights: [
+            'Built a modular architecture with polyglot persistence using TypeScript, NestJS, React, PostgreSQL, and MongoDB.',
+            'Integrated OAuth 2.0 authentication, PayPal payment gateway, and an AI-powered product comparator using Google Gemini.',
+            'Implemented CI/CD pipelines with GitHub Actions and automated deployment on a Linux VPS with PM2 and Nginx.'
+          ],
+          nodes: [
+            {
+              id: 'ps-frontend',
+              label: 'Frontend SPA',
+              tech: 'React + TypeScript',
+              role: 'Presentation Layer',
+              description:
+                'Strictly typed modular e-commerce interface built with React and TypeScript for catalog browsing, checkout flow, and intelligent product comparison.',
+              flow: 'Web Client ↔ RESTful API (HTTPS / JSON)'
+            },
+            {
+              id: 'ps-backend',
+              label: 'API & Security',
+              tech: 'NestJS + OAuth 2.0 + PayPal',
+              role: 'Core Business Logic',
+              description:
+                'Modular NestJS backend orchestrating OAuth 2.0 delegated authentication, commercial & logistics workflows, and PayPal payment processing.',
+              flow: 'React Client → NestJS Controllers/Services → External Services & DBs'
+            },
+            {
+              id: 'ps-data',
+              label: 'Polyglot Persistence',
+              tech: 'PostgreSQL + MongoDB',
+              role: 'Hybrid Storage Layer',
+              description:
+                'Combines PostgreSQL for relational transactional integrity (users, orders, payments) with MongoDB for flexible product catalog attributes.',
+              flow: 'NestJS Repositories ↔ PostgreSQL (Relational) + MongoDB (Document)'
+            },
+            {
+              id: 'ps-ai',
+              label: 'Smart Comparator',
+              tech: 'Google Gemini API',
+              role: 'Intelligent Processing',
+              description:
+                'AI-assisted comparison service powered by Google Gemini that evaluates product specifications to guide purchasing decisions.',
+              flow: 'Product Selection → NestJS AI Service → Google Gemini → Structured Output'
+            },
+            {
+              id: 'ps-devops',
+              label: 'CI/CD & Linux VPS',
+              tech: 'GitHub Actions + Nginx + PM2',
+              role: 'Continuous Deployment',
+              description:
+                'Automated build and deployment pipelines via GitHub Actions targeting a Linux VPS managed with PM2 and Nginx reverse proxy.',
+              flow: 'Git Push → GitHub Actions Pipeline → Linux VPS (PM2 + Nginx)'
+            }
+          ],
+          tags: [
+            'TypeScript',
+            'NestJS',
+            'React',
+            'PostgreSQL',
+            'MongoDB',
+            'OAuth 2.0',
+            'PayPal',
+            'Google Gemini',
+            'GitHub Actions',
+            'PM2',
+            'Nginx',
+            'Linux (Ubuntu/Mint)'
+          ]
+        },
+        {
+          id: 'yozenspa',
+          name: 'Yözen Spa — Commercial Web Platform & Operations',
+          url: 'https://yozens.shop',
+          domain: 'yozens.shop',
+          screenshot: '/yozenspa.jpg',
+          category: 'Corporate Web · Cloud & Automation',
+          shortDesc:
+            'Production corporate web platform hosted on Ubuntu VPS with Nginx, SSL, and Cloudflare, enhanced with local SEO strategy and virtual assistant customer support automation.',
+          highlights: [
+            'Developed and deployed a production corporate web platform on Ubuntu VPS with Nginx, SSL, and Cloudflare.',
+            'Implemented a local SEO strategy and customer service automation via a virtual assistant.'
+          ],
+          nodes: [
+            {
+              id: 'yz-web',
+              label: 'Commercial Platform',
+              tech: 'HTML5 + CSS3 + Corporate Web',
+              role: 'Digital Presence & Operations',
+              description:
+                'Production commercial platform tailored for service presentation, operational workflows, and local customer conversion.',
+              flow: 'Visitor → Cloudflare Edge → Yözen Spa Web Platform'
+            },
+            {
+              id: 'yz-assistant',
+              label: 'Virtual Assistant',
+              tech: 'Support Automation',
+              role: 'Automated Customer Care',
+              description:
+                'Automated customer service assistant streamlining inquiries and operational appointment guidance.',
+              flow: 'Customer Inquiry → Virtual Assistant → Automated Guidance'
+            },
+            {
+              id: 'yz-seo',
+              label: 'Local SEO',
+              tech: 'Web Optimization & Indexing',
+              role: 'Organic Visibility',
+              description:
+                'Technical local SEO strategy focused on geo-targeted search visibility and fast page load performance.',
+              flow: 'Search Engines → Semantic Structure & Metadata → Organic Traffic'
+            },
+            {
+              id: 'yz-infra',
+              label: 'Cloud Infrastructure',
+              tech: 'Ubuntu VPS + Nginx + SSL + Cloudflare',
+              role: 'Security & Availability',
+              description:
+                'Ubuntu VPS production server configured with Nginx reverse proxy, SSL encryption, and Cloudflare DNS/CDN protection.',
+              flow: 'Internet → Cloudflare (DNS/SSL) → Nginx Reverse Proxy → Ubuntu VPS'
+            }
+          ],
+          tags: [
+            'Linux (Ubuntu/Mint)',
+            'Nginx',
+            'SSL',
+            'Cloudflare',
+            'Local SEO',
+            'Virtual Assistant',
+            'HTML5',
+            'CSS3'
+          ]
+        }
+      ]
+    },
+    experience: {
+      title: 'Professional Experience & Interactive QA Runner',
+      subtitle:
+        'During my internship at OpenLAB (Sep. 2025 – Feb. 2026), I ensured software reliability through Odoo unit testing and Cypress E2E functional test automation.',
+      simulatorTitle: 'Interactive QA Test Suite Runner (OpenLAB / EPMSA)',
+      simulatorSubtitle:
+        'Run an interactive simulation of the unit and functional E2E validation workflows applied in my QA role.',
+      runSuite: 'Run Test Suite',
+      runningSuite: 'Running tests...',
+      resetSuite: 'Reset',
+      suiteReady: 'Ready to execute 4 verification scenarios (Odoo Unit + Cypress E2E).',
+      suitePassed: 'Suite completed: 4/4 checks passed with zero regressions.',
+      testCases: [
+        {
+          id: 'UNIT-01',
+          runner: 'Odoo Unit Test',
+          name: 'Business logic integrity & model rules validation in Odoo module',
+          detail: 'Isolated verification of model methods, field constraints, and state transitions.'
+        },
+        {
+          id: 'UNIT-02',
+          runner: 'Odoo Unit Test',
+          name: 'Exception handling & transactional record consistency check',
+          detail: 'Verification of invalid input handling and clean rollback on validation errors.'
+        },
+        {
+          id: 'E2E-01',
+          runner: 'Cypress E2E',
+          name: 'End-to-end authentication and user navigation functional flow',
+          detail: 'Real-browser automation verifying rendering, view permissions, and response behavior.'
+        },
+        {
+          id: 'E2E-02',
+          runner: 'Cypress E2E',
+          name: 'Early regression detection across critical system forms',
+          detail: 'DOM assertions, XHR/Fetch interception, and end-to-end confirmation checks.'
+        }
+      ],
+      items: [
+        {
+          role: 'Quality Assurance (QA) & Development Intern',
+          company: 'OpenLAB',
+          projectContext: 'EPMSA Project',
+          period: 'Sep. 2025 – Feb. 2026',
+          location: 'Quito, Ecuador',
+          bullets: [
+            'Designed and executed unit tests in Odoo environments, ensuring business logic integrity.',
+            'Automated functional end-to-end tests using Cypress, optimizing early defect detection.',
+            'Provided technical support in software development, debugging, and maintenance.'
+          ],
+          tags: [
+            'Cypress',
+            'Unit & Functional Testing',
+            'Odoo',
+            'Python',
+            'Git / GitLab'
+          ]
+        }
+      ]
+    },
+    skills: {
+      title: 'Interactive Technical Stack Matrix',
+      subtitle:
+        'Filter by domain or click any technology to highlight where I have applied it (production projects or QA experience).',
+      clearSelection: 'Clear selection',
+      selectedTechPrefix: 'Applied in:',
+      generalStackLabel: 'Verified in technical CV stack',
+      tabs: [
+        { id: 'all', label: 'All Stack' },
+        { id: 'backend', label: 'Backend & APIs' },
+        { id: 'frontend', label: 'Frontend' },
+        { id: 'databases', label: 'Databases' },
+        { id: 'devops', label: 'QA, DevOps & Cloud' }
+      ],
+      categories: [
+        {
+          id: 'backend',
+          title: 'Backend & APIs',
+          description: 'Modular service design, secure authentication, and REST API engineering.',
+          items: ['TypeScript', 'NestJS', 'Python', 'FastAPI', 'Django', 'RESTful APIs', 'OAuth 2.0']
+        },
+        {
+          id: 'frontend',
+          title: 'Frontend',
+          description: 'Modern, responsive, and high-performance web interfaces.',
+          items: ['React', 'HTML5', 'CSS3', 'Vite']
+        },
+        {
+          id: 'databases',
+          title: 'Databases',
+          description: 'Relational and document modeling, querying, and optimization.',
+          items: ['PostgreSQL', 'MongoDB']
+        },
+        {
+          id: 'devops',
+          title: 'QA, DevOps & Cloud',
+          description: 'Test automation, containers, Linux servers, and CI/CD pipelines.',
+          items: [
+            'Cypress',
+            'Unit & Functional Testing',
+            'Linux (Ubuntu/Mint)',
+            'Nginx',
+            'PM2',
+            'Docker',
+            'GitHub Actions',
+            'Git / GitLab'
+          ]
+        }
+      ]
+    },
+    credentials: {
+      title: 'Scientific Talks & Certifications',
+      subtitle: 'Academic speaking engagements and verified industry credentials with one-click ID copy.',
+      copyId: 'Copy ID',
+      copiedId: 'ID Copied',
+      items: [
+        {
+          type: 'International Oral Presentation',
+          title: 'Speaker — III International Symposium on Open Science 2026',
+          detail:
+            'Oral presentation: "PixelStore: A Modular E-Commerce Architecture with Intelligent Processing for Integrated Commercial and Logistics Management".',
+          credentialLabel: 'Credential',
+          credentialValue: 'CERT-2026-0403',
+          date: 'Nov. 2026'
+        },
+        {
+          type: 'Verified Certification',
+          title: 'Introduction to Cybersecurity — Cisco Networking Academy',
+          detail:
+            'Verified certification on Credly. Cybersecurity fundamentals, network vulnerabilities, threat detection, and data confidentiality.',
+          credentialLabel: 'Credly ID',
+          credentialValue: '5ccb9efd-e9a6-44f6-a29d-ac8512c6d67c',
+          date: 'Oct. 2025'
+        }
+      ]
+    },
+    education: {
+      title: 'Education & Languages',
+      subtitle: 'Academic background in software engineering and language proficiency.',
+      academic: [
+        {
+          degree: 'Software Development (Information Technology Engineering)',
+          institution: 'Universidad UTE',
+          location: 'Quito, Ecuador',
+          period: '2024 – Present'
+        },
+        {
+          degree: 'High School Diploma in Sciences (Bachiller en Ciencias)',
+          institution: 'Unidad Educativa "Carlos Zambrano O."',
+          location: 'Quito, Ecuador',
+          period: '2024'
+        }
+      ],
+      languages: [
+        {
+          language: 'Spanish',
+          level: 'Native',
+          detail: 'Mother tongue'
+        },
+        {
+          language: 'English',
+          level: 'B1 Level (Intermediate)',
+          detail: 'Certified by EF Education First'
+        }
+      ]
+    },
+    contact: {
+      title: 'Direct Contact & Verified Links',
+      subtitle:
+        'One-click copy for any official contact channel or direct access to repositories and academic profiles.',
+      ctaTitle: 'Let’s build reliable software together.',
+      ctaSubtitle:
+        'Open to Full-Stack Development, Backend Engineering, and Quality Assurance (QA) opportunities.',
+      rights: 'Eduardo Yoshihiko Pérez Iwanaga · Quito, Ecuador'
+    },
+    terminal: {
+      title: 'eduardo@quito-vps:~ — Interactive Terminal',
+      placeholder: 'Type a command (e.g., help, cv, pixelstore, yozenspa, github, linkedin)...',
+      hint: 'Commands: help, about, projects, qa, stack, credentials, contact, cv, pixelstore, yozenspa, github, linkedin, lang es, lang en, theme, clear',
+      welcome:
+        'Welcome to Eduardo Pérez Iwanaga’s interactive console. Type "help" to list commands or click a quick shortcut below.'
+    }
+  }
+};
+
+
+export const TECH_USAGE_MAP: Record<string, string[]> = {
+  TypeScript: ['PixelStore (pixeltech.uaeftt-ute.site)'],
+  NestJS: ['PixelStore (pixeltech.uaeftt-ute.site)'],
+  React: ['PixelStore (pixeltech.uaeftt-ute.site)'],
+  PostgreSQL: ['PixelStore (pixeltech.uaeftt-ute.site)'],
+  MongoDB: ['PixelStore (pixeltech.uaeftt-ute.site)'],
+  'OAuth 2.0': ['PixelStore (pixeltech.uaeftt-ute.site)'],
+  'APIs RESTful': ['PixelStore (pixeltech.uaeftt-ute.site)'],
+  'RESTful APIs': ['PixelStore (pixeltech.uaeftt-ute.site)'],
+  HTML5: ['PixelStore', 'Yözen Spa (yozens.shop)'],
+  CSS3: ['PixelStore', 'Yözen Spa (yozens.shop)'],
+  Vite: ['Frontend Tooling (CV Stack)'],
+  Python: ['Backend APIs & Odoo QA (OpenLAB)'],
+  FastAPI: ['Backend APIs (CV Stack)'],
+  Django: ['Backend APIs (CV Stack)'],
+  Cypress: ['OpenLAB — Proyecto EPMSA (QA Automation)'],
+  'Pruebas Unitarias y Funcionales': ['OpenLAB — Proyecto EPMSA (Odoo Unit & Cypress E2E)'],
+  'Unit & Functional Testing': ['OpenLAB — Proyecto EPMSA (Odoo Unit & Cypress E2E)'],
+  'Linux (Ubuntu/Mint)': ['PixelStore VPS', 'Yözen Spa Ubuntu VPS'],
+  Nginx: ['PixelStore VPS', 'Yözen Spa Ubuntu VPS'],
+  PM2: ['PixelStore Linux VPS'],
+  Docker: ['DevOps & Containers (CV Stack)'],
+  'GitHub Actions': ['PixelStore CI/CD Pipelines'],
+  'Git / GitLab': ['PixelStore', 'OpenLAB QA & Desarrollo']
+};
+
