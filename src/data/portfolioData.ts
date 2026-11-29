@@ -419,6 +419,124 @@ export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
           ]
         },
         {
+          id: 'linux-jarvis-copilot',
+          name: 'Linux J.A.R.V.I.S. Copilot — Asistente de Voz y Automatización OS',
+          url: 'https://github.com/yochanperez/linux-jarvis-copilot',
+          domain: 'github.com/yochanperez/linux-jarvis-copilot',
+          screenshot: '',
+          category: 'Python · Google Gemini · Voice AI · Linux',
+          shortDesc:
+            'Asistente de voz y automatización local para escritorios Linux (Linux Mint / PipeWire) impulsado por Google Gemini con Function Calling, síntesis de voz neural en español (edge-tts) y enrutamiento local de respaldo.',
+          highlights: [
+            'Captura de audio con SpeechRecognition y respuesta hablada neural en español mediante edge-tts + mpg123.',
+            'Integración con Google GenAI SDK (Function Calling) para controlar servicios systemd, apps, volumen, capturas y métricas.',
+            'Enrutador local determinístico con alias fonéticos como respaldo inmediato ante picos de red o límites de cuota API.'
+          ],
+          nodes: [
+            {
+              id: 'ljc-voice',
+              label: 'Interfaz de Voz (STT / TTS)',
+              tech: 'SpeechRecognition + edge-tts + PipeWire',
+              role: 'Entrada y Síntesis Neural',
+              description:
+                'Activación por atajo global en Linux Mint Cinnamon con calibración de micrófono y reproducción neural en español.',
+              flow: 'Atajo Global → Micrófono (STT) → Texto → Respuesta Hablada (TTS)'
+            },
+            {
+              id: 'ljc-brain',
+              label: 'Cerebro Gemini + Fallback Local',
+              tech: 'Python 3.14 + Google GenAI SDK',
+              role: 'Planificación & Tolerancia a Fallos',
+              description:
+                'Interpreta órdenes en lenguaje natural mediante Function Calling o conmuta en milisegundos al enrutador local.',
+              flow: 'Orden → Gemini Function Calling (o Router Local) → Selección de Acción'
+            },
+            {
+              id: 'ljc-actions',
+              label: 'Controlador de Sistema Linux',
+              tech: 'systemd + subprocess + psutil',
+              role: 'Automatización del Escritorio',
+              description:
+                'Gestiona servicios (PostgreSQL, MongoDB, Docker, Nginx), abre proyectos/apps, controla volumen y monitorea recursos.',
+              flow: 'Tool Call → Ejecución OS Segura → Confirmación Verbal'
+            },
+            {
+              id: 'ljc-qa',
+              label: 'Suite de Pruebas y CI',
+              tech: 'Pytest + GitHub Actions',
+              role: 'Verificación Automatizada',
+              description:
+                'Pruebas unitarias con mocks sobre acciones del sistema operativo y enrutamiento local sin efectos secundarios.',
+              flow: 'Push → GitHub Actions → Pytest Suite'
+            }
+          ],
+          tags: [
+            'Python',
+            'Linux (Ubuntu/Mint)',
+            'Pruebas Unitarias y Funcionales',
+            'GitHub Actions'
+          ]
+        },
+        {
+          id: 'linux-jarvis-copilot',
+          name: 'Linux J.A.R.V.I.S. Copilot — Voice & OS Desktop Automation Assistant',
+          url: 'https://github.com/yochanperez/linux-jarvis-copilot',
+          domain: 'github.com/yochanperez/linux-jarvis-copilot',
+          screenshot: '',
+          category: 'Python · Google Gemini · Voice AI · Linux',
+          shortDesc:
+            'Local voice and desktop automation assistant for Linux (Linux Mint / PipeWire) powered by Google Gemini Function Calling, neural Spanish speech synthesis (edge-tts), and an instant offline rule-based fallback.',
+          highlights: [
+            'Voice capture via SpeechRecognition paired with neural Spanish speech synthesis using edge-tts and mpg123.',
+            'Google GenAI SDK Function Calling integration to manage systemd services, apps, volume, screenshots, and hardware metrics.',
+            'Deterministic local router with phonetic aliases providing zero-latency fallback during API quota or network limits.'
+          ],
+          nodes: [
+            {
+              id: 'ljc-voice',
+              label: 'Voice Interface (STT / TTS)',
+              tech: 'SpeechRecognition + edge-tts + PipeWire',
+              role: 'Audio Input & Neural Speech',
+              description:
+                'Global desktop shortcut trigger on Linux Mint Cinnamon with microphone calibration and neural voice playback.',
+              flow: 'Global Shortcut → Microphone (STT) → Prompt → Spoken Reply (TTS)'
+            },
+            {
+              id: 'ljc-brain',
+              label: 'Gemini Brain + Local Fallback',
+              tech: 'Python 3.14 + Google GenAI SDK',
+              role: 'Intent Routing & Resilience',
+              description:
+                'Resolves natural-language commands via Function Calling or fails over immediately to local phonetic rules.',
+              flow: 'Command → Gemini Function Calling (or Local Router) → Action Dispatch'
+            },
+            {
+              id: 'ljc-actions',
+              label: 'Linux OS Action Controller',
+              tech: 'systemd + subprocess + psutil',
+              role: 'Desktop & Service Automation',
+              description:
+                'Controls services (PostgreSQL, MongoDB, Docker, Nginx), launches apps/projects, adjusts audio, and reads telemetry.',
+              flow: 'Tool Call → Safe OS Execution → Spoken Confirmation'
+            },
+            {
+              id: 'ljc-qa',
+              label: 'Test Suite & CI Pipeline',
+              tech: 'Pytest + GitHub Actions',
+              role: 'Automated Verification',
+              description:
+                'Mocked unit tests validating OS commands and local rule routing safely on every commit.',
+              flow: 'Push → GitHub Actions → Pytest Suite'
+            }
+          ],
+          tags: [
+            'Python',
+            'Linux (Ubuntu/Mint)',
+            'Unit & Functional Testing',
+            'GitHub Actions'
+          ]
+        },
+        {
           id: 'jarvis',
           name: 'Dev J.A.R.V.I.S. — Orquestador de Agentes con Function Calling',
           url: 'https://github.com/yochanperez/dev-jarvis-agent',
@@ -1339,13 +1457,13 @@ export const TECH_USAGE_MAP: Record<string, string[]> = {
   HTML5: ['PixelStore', 'Yözen Spa', 'Dev Arcade (Canvas)'],
   CSS3: ['PixelStore', 'Yözen Spa', 'Dev Arcade'],
   Vite: ['Dev Arcade (dev-arcade-eight.vercel.app)', 'Frontend Tooling'],
-  Python: ['Dev J.A.R.V.I.S. Agent', 'Uptime Sentinel', 'API Contract Auditor', 'Port Security Auditor'],
+  Python: ['Linux J.A.R.V.I.S. Copilot', 'Dev J.A.R.V.I.S. Agent', 'Uptime Sentinel', 'API Contract Auditor', 'Port Security Auditor'],
   FastAPI: ['Dev J.A.R.V.I.S. Agent', 'Uptime Sentinel'],
   Django: ['Backend APIs (CV Stack)'],
   Cypress: ['OpenLAB — Proyecto EPMSA (QA Automation)'],
   'Pruebas Unitarias y Funcionales': ['OpenLAB — Proyecto EPMSA (Odoo Unit & Cypress E2E)'],
   'Unit & Functional Testing': ['OpenLAB — Proyecto EPMSA (Odoo Unit & Cypress E2E)'],
-  'Linux (Ubuntu/Mint)': ['PixelStore VPS', 'Yözen Spa Ubuntu VPS'],
+  'Linux (Ubuntu/Mint)': ['Linux J.A.R.V.I.S. Copilot', 'PixelStore VPS', 'Yözen Spa Ubuntu VPS'],
   Nginx: ['PixelStore VPS', 'Yözen Spa Ubuntu VPS'],
   PM2: ['PixelStore Linux VPS'],
   Docker: ['DevOps & Containers (CV Stack)'],

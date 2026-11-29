@@ -142,6 +142,10 @@ export function TerminalModal({
       const url = 'https://github.com/yochanperez/dev-jarvis-agent';
       openExternalUrl(url);
       outputLines = [lang === 'es' ? `Abriendo Dev J.A.R.V.I.S. Agent (${url})...` : `Opening Dev J.A.R.V.I.S. Agent (${url})...`];
+    } else if (lower === 'copilot') {
+      const url = 'https://github.com/yochanperez/linux-jarvis-copilot';
+      openExternalUrl(url);
+      outputLines = [lang === 'es' ? `Abriendo Linux J.A.R.V.I.S. Copilot (${url})...` : `Opening Linux J.A.R.V.I.S. Copilot (${url})...`];
     } else if (lower === 'sentinel') {
       const url = 'https://github.com/yochanperez/uptime-sentinel';
       openExternalUrl(url);
