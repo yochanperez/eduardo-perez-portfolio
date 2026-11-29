@@ -135,28 +135,30 @@ export function ProjectsSection({
                       </div>
                     </div>
 
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`mt-4 block rounded-xl border overflow-hidden group ${
-                        isDark ? 'border-zinc-800 bg-zinc-950' : 'border-zinc-200 bg-zinc-100'
-                      }`}
-                    >
-                      <img
-                        src={project.screenshot}
-                        alt={`Captura de ${project.name}`}
-                        loading="lazy"
-                        className="w-full h-48 sm:h-56 object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-                      />
-                      <div className="px-3.5 py-2 flex items-center justify-between text-[11px] font-mono border-t border-zinc-800/60 bg-zinc-950/90 text-zinc-300">
-                        <span>{project.domain}</span>
-                        <span className="inline-flex items-center gap-1 text-emerald-400">
-                          {t.projects.viewLive}
-                          <ExternalLink className="w-3 h-3" />
-                        </span>
-                      </div>
-                    </a>
+                    {project.screenshot && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`mt-4 block rounded-xl border overflow-hidden group ${
+                          isDark ? 'border-zinc-800 bg-zinc-950' : 'border-zinc-200 bg-zinc-100'
+                        }`}
+                      >
+                        <img
+                          src={project.screenshot}
+                          alt={`Captura de ${project.name}`}
+                          loading="lazy"
+                          className="w-full h-48 sm:h-56 object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                        />
+                        <div className="px-3.5 py-2 flex items-center justify-between text-[11px] font-mono border-t border-zinc-800/60 bg-zinc-950/90 text-zinc-300">
+                          <span>{project.domain}</span>
+                          <span className="inline-flex items-center gap-1 text-emerald-400">
+                            {t.projects.viewLive}
+                            <ExternalLink className="w-3 h-3" />
+                          </span>
+                        </div>
+                      </a>
+                    )}
                   </div>
 
                   <div className={`lg:col-span-5 rounded-xl border p-5 sm:p-6 flex flex-col justify-between ${subSurface}`}>

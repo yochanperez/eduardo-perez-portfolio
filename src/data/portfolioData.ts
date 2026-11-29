@@ -235,6 +235,70 @@ export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
             'Android TWA'
           ]
         },
+        {
+          id: 'sentinel',
+          name: 'Uptime Sentinel — Monitor HTTP & Auditoría de Certificados SSL',
+          url: 'https://github.com/yochanperez/uptime-sentinel',
+          domain: 'github.com/yochanperez/uptime-sentinel',
+          screenshot: '',
+          category: 'FastAPI · Observabilidad · QA & CI',
+          shortDesc:
+            'Panel de observabilidad Full-Stack construido con Python (FastAPI) y React + TypeScript para auditar en paralelo disponibilidad HTTP, latencia de red y vigencia de certificados TLS/SSL en producción.',
+          highlights: [
+            'Auditoría asíncrona paralela mediante asyncio.gather y httpx.AsyncClient sin bloquear el servidor.',
+            'Inspección directa de sockets TLS/SSL para calcular días restantes antes del vencimiento y entidad emisora.',
+            'Suite de pruebas automatizadas de contratos API con Pytest y pipeline de integración continua en GitHub Actions.'
+          ],
+          nodes: [
+            {
+              id: 'us-frontend',
+              label: 'Dashboard React',
+              tech: 'React + TypeScript + Vite',
+              role: 'Visualización en Tiempo Real',
+              description:
+                'Interfaz reactiva con semáforos de estado, barras proporcionales de latencia en milisegundos, auto-refresco cada 60s y gestión de URLs.',
+              flow: 'Dashboard React → GET /api/audit → Renderizado de Métricas'
+            },
+            {
+              id: 'us-api',
+              label: 'API Asíncrona',
+              tech: 'Python + FastAPI + Pydantic',
+              role: 'Orquestación & Contratos',
+              description:
+                'Endpoints RESTful tipados con validación estricta de URLs mediante Pydantic y ejecución concurrente de auditorías.',
+              flow: 'FastAPI Router → asyncio.gather() → Respuesta JSON Validada'
+            },
+            {
+              id: 'us-ssl',
+              label: 'Inspector SSL & Red',
+              tech: 'Python ssl + socket + httpx',
+              role: 'Auditoría de Infraestructura',
+              description:
+                'Conexión TLS al puerto 443 para extraer fecha notAfter del certificado y medición de latencia HTTP con perf_counter.',
+              flow: 'Socket TLS (443) + HTTP GET → Cálculo de Días SSL & Latencia (ms)'
+            },
+            {
+              id: 'us-ci',
+              label: 'QA & CI/CD Pipeline',
+              tech: 'Pytest + GitHub Actions + Nginx',
+              role: 'Calidad & Despliegue',
+              description:
+                'Pruebas unitarias y de integración de endpoints con TestClient/Pytest ejecutadas en cada push y preparadas para despliegue detrás de Nginx + PM2.',
+              flow: 'Git Push → GitHub Actions (Pytest + Build) → Ubuntu VPS (PM2 + Nginx)'
+            }
+          ],
+          tags: [
+            'Python',
+            'FastAPI',
+            'TypeScript',
+            'React',
+            'Pytest',
+            'GitHub Actions',
+            'Nginx',
+            'PM2',
+            'Linux (Ubuntu/Mint)'
+          ]
+        },
       ]
     },
     experience: {
@@ -651,6 +715,70 @@ export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
             'Android TWA'
           ]
         },
+        {
+          id: 'sentinel',
+          name: 'Uptime Sentinel — HTTP Monitor & SSL Certificate Auditor',
+          url: 'https://github.com/yochanperez/uptime-sentinel',
+          domain: 'github.com/yochanperez/uptime-sentinel',
+          screenshot: '',
+          category: 'FastAPI · Observability · QA & CI',
+          shortDesc:
+            'Full-stack observability dashboard built with Python (FastAPI) and React + TypeScript to audit HTTP availability, network latency, and TLS/SSL certificate expiration in parallel.',
+          highlights: [
+            'Concurrent asynchronous endpoint auditing powered by asyncio.gather and httpx.AsyncClient.',
+            'Direct TLS/SSL socket inspection extracting certificate issuer details and remaining days before expiration.',
+            'Automated API contract test suite with Pytest and continuous integration workflow via GitHub Actions.'
+          ],
+          nodes: [
+            {
+              id: 'us-frontend',
+              label: 'React Dashboard',
+              tech: 'React + TypeScript + Vite',
+              role: 'Real-Time Observability UI',
+              description:
+                'Responsive status dashboard with health indicators, latency bars, 60-second auto-refresh, and dynamic URL management.',
+              flow: 'React Dashboard → GET /api/audit → Live Metrics View'
+            },
+            {
+              id: 'us-api',
+              label: 'Async REST API',
+              tech: 'Python + FastAPI + Pydantic',
+              role: 'Concurrency & Validation',
+              description:
+                'Typed REST endpoints with strict Pydantic URL validation and parallel execution of health audits.',
+              flow: 'FastAPI Router → asyncio.gather() → Validated JSON Response'
+            },
+            {
+              id: 'us-ssl',
+              label: 'SSL & Network Probe',
+              tech: 'Python ssl + socket + httpx',
+              role: 'Infrastructure Auditing',
+              description:
+                'Direct TLS handshake on port 443 to compute remaining certificate validity alongside high-precision HTTP latency measurement.',
+              flow: 'TLS Socket (443) + HTTP GET → SSL Days & Latency (ms)'
+            },
+            {
+              id: 'us-ci',
+              label: 'QA & CI/CD Pipeline',
+              tech: 'Pytest + GitHub Actions + Nginx',
+              role: 'Quality & Deployment',
+              description:
+                'Automated endpoint verification with Pytest/TestClient on every push and production hosting behind Nginx reverse proxy and PM2.',
+              flow: 'Git Push → GitHub Actions (Pytest + Build) → Ubuntu VPS (PM2 + Nginx)'
+            }
+          ],
+          tags: [
+            'Python',
+            'FastAPI',
+            'TypeScript',
+            'React',
+            'Pytest',
+            'GitHub Actions',
+            'Nginx',
+            'PM2',
+            'Linux (Ubuntu/Mint)'
+          ]
+        },
       ]
     },
     experience: {
@@ -851,8 +979,8 @@ export const TECH_USAGE_MAP: Record<string, string[]> = {
   HTML5: ['PixelStore', 'Yözen Spa', 'Dev Arcade (Canvas)'],
   CSS3: ['PixelStore', 'Yözen Spa', 'Dev Arcade'],
   Vite: ['Dev Arcade (dev-arcade-eight.vercel.app)', 'Frontend Tooling'],
-  Python: ['Backend APIs & Odoo QA (OpenLAB)'],
-  FastAPI: ['Backend APIs (CV Stack)'],
+  Python: ['Uptime Sentinel (FastAPI)', 'OpenLAB QA'],
+  FastAPI: ['Uptime Sentinel (FastAPI)'],
   Django: ['Backend APIs (CV Stack)'],
   Cypress: ['OpenLAB — Proyecto EPMSA (QA Automation)'],
   'Pruebas Unitarias y Funcionales': ['OpenLAB — Proyecto EPMSA (Odoo Unit & Cypress E2E)'],
@@ -861,7 +989,7 @@ export const TECH_USAGE_MAP: Record<string, string[]> = {
   Nginx: ['PixelStore VPS', 'Yözen Spa Ubuntu VPS'],
   PM2: ['PixelStore Linux VPS'],
   Docker: ['DevOps & Containers (CV Stack)'],
-  'GitHub Actions': ['PixelStore CI/CD Pipelines'],
+  'GitHub Actions': ['PixelStore CI/CD', 'Uptime Sentinel CI (Pytest)'],
   'Git / GitLab': ['PixelStore', 'OpenLAB QA & Desarrollo']
 };
 

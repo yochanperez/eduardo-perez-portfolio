@@ -130,6 +130,10 @@ export function TerminalModal({
       const url = 'https://pixeltech.uaeftt-ute.site';
       openExternalUrl(url);
       outputLines = [lang === 'es' ? `Abriendo PixelStore (${url}) en una nueva pestaña...` : `Opening PixelStore (${url}) in a new tab...`];
+    } else if (lower === 'sentinel') {
+      const url = 'https://github.com/yochanperez/uptime-sentinel';
+      openExternalUrl(url);
+      outputLines = [lang === 'es' ? `Abriendo repositorio Uptime Sentinel (${url})...` : `Opening Uptime Sentinel repository (${url})...`];
     } else if (lower === 'devarcade') {
       const url = 'https://dev-arcade-eight.vercel.app';
       openExternalUrl(url);
@@ -218,7 +222,7 @@ export function TerminalModal({
         </div>
 
         <div className="px-4 py-2 border-t border-zinc-800/80 bg-zinc-900/60 flex flex-wrap gap-1.5">
-          {['help', 'projects', 'qa', 'stack', 'cv', 'pixelstore', 'yozenspa', 'devarcade', 'github', 'linkedin', 'theme'].map(
+          {['help', 'projects', 'qa', 'stack', 'cv', 'pixelstore', 'yozenspa', 'devarcade', 'sentinel', 'github', 'linkedin', 'theme'].map(
             (quick) => (
               <button
                 key={quick}
