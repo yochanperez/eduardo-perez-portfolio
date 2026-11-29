@@ -20,7 +20,8 @@ export default function App() {
   const [selectedTech, setSelectedTech] = useState<string | null>(null);
   const [selectedNodes, setSelectedNodes] = useState<Record<string, string>>({
     pixelstore: 'ps-backend',
-    yozenspa: 'yz-infra'
+    yozenspa: 'yz-infra',
+    devarcade: 'da-hub'
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

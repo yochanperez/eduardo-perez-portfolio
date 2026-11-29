@@ -171,7 +171,70 @@ export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
             'HTML5',
             'CSS3'
           ]
-        }
+        },
+        {
+          id: 'devarcade',
+          name: 'Dev Arcade — Plataforma PWA & Android TWA de Minijuegos',
+          url: 'https://dev-arcade-eight.vercel.app',
+          domain: 'dev-arcade-eight.vercel.app',
+          screenshot: '/devarcade.jpg',
+          category: 'PWA · Android TWA · Canvas & Audio',
+          shortDesc:
+            'Colección interactiva de 6 minijuegos casuales (Wordle, Buscaminas, Neon Snake, Gem Crush, Cyber Dash y Neon Blocks) inspirada en el Menú de Canales de Wii, desplegada como PWA offline y empaquetada para Android.',
+          highlights: [
+            'Desarrollo de 6 motores de juego independientes en React, TypeScript y Canvas HTML5 con persistencia local de récords.',
+            'Configuración de Progressive Web App (Service Worker, manifest) y verificación Digital Asset Links (assetlinks.json) para Trusted Web Activity en Android.',
+            'Sistema híbrido de audio con reproductor de pistas personalizadas y sintetizador de efectos retro mediante Web Audio API.'
+          ],
+          nodes: [
+            {
+              id: 'da-hub',
+              label: 'Menú de Canales',
+              tech: 'React + TypeScript + Vite',
+              role: 'Navegación & UI Modular',
+              description:
+                'Interfaz tipo consola con navegación por teclado, tacto y ratón, vistas previas animadas y arquitectura modular por canal.',
+              flow: 'Usuario → HomeHub (Teclado / Touch) → Carga Dinámica de Canal'
+            },
+            {
+              id: 'da-engines',
+              label: 'Motores de Juego',
+              tech: 'HTML5 Canvas + Algoritmos 2D',
+              role: 'Lógica & Física',
+              description:
+                'Implementación desde cero de física de plataformas (Cyber Dash), rotación de matrices (Neon Blocks), cascadas Match-3 (Gem Crush) y colisiones.',
+              flow: 'Game Loop (requestAnimationFrame) → Detección de Colisiones → Estado & Récords'
+            },
+            {
+              id: 'da-audio',
+              label: 'Motor de Audio Híbrido',
+              tech: 'HTML5 Audio + Web Audio API',
+              role: 'Experiencia Sonora',
+              description:
+                'Combinación de pistas musicales de fondo por canal con síntesis procedural de efectos de sonido de baja latencia.',
+              flow: 'Evento de Juego → BgmPlayer (MP3) + Web Audio Synthesizer'
+            },
+            {
+              id: 'da-pwa',
+              label: 'PWA & Android TWA',
+              tech: 'Service Worker + Digital Asset Links',
+              role: 'Distribución Multiplataforma',
+              description:
+                'Instalable como app nativa en escritorio y Android a pantalla completa mediante verificación criptográfica SHA-256 en Vercel.',
+              flow: 'Vercel Edge → Service Worker (Offline) → Android TWA (.aab)'
+            }
+          ],
+          tags: [
+            'TypeScript',
+            'React',
+            'Vite',
+            'HTML5',
+            'CSS3',
+            'PWA',
+            'Web Audio API',
+            'Android TWA'
+          ]
+        },
       ]
     },
     experience: {
@@ -524,7 +587,70 @@ export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
             'HTML5',
             'CSS3'
           ]
-        }
+        },
+        {
+          id: 'devarcade',
+          name: 'Dev Arcade — Casual Minigames PWA & Android TWA Platform',
+          url: 'https://dev-arcade-eight.vercel.app',
+          domain: 'dev-arcade-eight.vercel.app',
+          screenshot: '/devarcade.jpg',
+          category: 'PWA · Android TWA · Canvas & Audio',
+          shortDesc:
+            'Interactive collection of 6 casual minigames (Wordle, Minesweeper, Neon Snake, Gem Crush, Cyber Dash, and Neon Blocks) inspired by the Wii Channel Menu, deployed as an offline PWA and packaged for Android.',
+          highlights: [
+            'Built 6 standalone game engines in React, TypeScript, and HTML5 Canvas with local high-score persistence.',
+            'Configured Progressive Web App capabilities (Service Worker, manifest) and Digital Asset Links (assetlinks.json) for full-screen Android TWA.',
+            'Engineered a hybrid audio system combining custom background tracks with procedural retro sound effects via Web Audio API.'
+          ],
+          nodes: [
+            {
+              id: 'da-hub',
+              label: 'Channel Hub UI',
+              tech: 'React + TypeScript + Vite',
+              role: 'Navigation & Modular UI',
+              description:
+                'Console-inspired launcher supporting keyboard, touch, and mouse navigation with animated channel previews.',
+              flow: 'User → HomeHub (Keyboard / Touch) → Dynamic Game Channel'
+            },
+            {
+              id: 'da-engines',
+              label: '2D Game Engines',
+              tech: 'HTML5 Canvas + 2D Algorithms',
+              role: 'Game Logic & Physics',
+              description:
+                'Custom implementations of platformer physics (Cyber Dash), matrix rotation (Neon Blocks), Match-3 cascades (Gem Crush), and grid collision.',
+              flow: 'Game Loop (requestAnimationFrame) → Collision Engine → LocalStorage State'
+            },
+            {
+              id: 'da-audio',
+              label: 'Hybrid Audio Engine',
+              tech: 'HTML5 Audio + Web Audio API',
+              role: 'Sound Design',
+              description:
+                'Pairs per-channel background music tracks with zero-dependency synthesized retro sound effects.',
+              flow: 'Gameplay Event → BgmPlayer (MP3) + Web Audio Synthesizer'
+            },
+            {
+              id: 'da-pwa',
+              label: 'PWA & Android TWA',
+              tech: 'Service Worker + Digital Asset Links',
+              role: 'Cross-Platform Delivery',
+              description:
+                'Installable on desktop and full-screen Android via SHA-256 Digital Asset Links verification hosted on Vercel.',
+              flow: 'Vercel Edge → Service Worker (Offline) → Android TWA (.aab)'
+            }
+          ],
+          tags: [
+            'TypeScript',
+            'React',
+            'Vite',
+            'HTML5',
+            'CSS3',
+            'PWA',
+            'Web Audio API',
+            'Android TWA'
+          ]
+        },
       ]
     },
     experience: {
@@ -714,17 +840,17 @@ export const PORTFOLIO_DATA: { es: PortfolioLocale; en: PortfolioLocale } = {
 
 
 export const TECH_USAGE_MAP: Record<string, string[]> = {
-  TypeScript: ['PixelStore (pixeltech.uaeftt-ute.site)'],
+  TypeScript: ['PixelStore (pixeltech.uaeftt-ute.site)', 'Dev Arcade (dev-arcade-eight.vercel.app)'],
   NestJS: ['PixelStore (pixeltech.uaeftt-ute.site)'],
-  React: ['PixelStore (pixeltech.uaeftt-ute.site)'],
+  React: ['PixelStore (pixeltech.uaeftt-ute.site)', 'Dev Arcade (dev-arcade-eight.vercel.app)'],
   PostgreSQL: ['PixelStore (pixeltech.uaeftt-ute.site)'],
   MongoDB: ['PixelStore (pixeltech.uaeftt-ute.site)'],
   'OAuth 2.0': ['PixelStore (pixeltech.uaeftt-ute.site)'],
   'APIs RESTful': ['PixelStore (pixeltech.uaeftt-ute.site)'],
   'RESTful APIs': ['PixelStore (pixeltech.uaeftt-ute.site)'],
-  HTML5: ['PixelStore', 'Yözen Spa (yozens.shop)'],
-  CSS3: ['PixelStore', 'Yözen Spa (yozens.shop)'],
-  Vite: ['Frontend Tooling (CV Stack)'],
+  HTML5: ['PixelStore', 'Yözen Spa', 'Dev Arcade (Canvas)'],
+  CSS3: ['PixelStore', 'Yözen Spa', 'Dev Arcade'],
+  Vite: ['Dev Arcade (dev-arcade-eight.vercel.app)', 'Frontend Tooling'],
   Python: ['Backend APIs & Odoo QA (OpenLAB)'],
   FastAPI: ['Backend APIs (CV Stack)'],
   Django: ['Backend APIs (CV Stack)'],
